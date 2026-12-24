@@ -109,6 +109,64 @@
     }
     .viewer-bar a { color: var(--accent); text-decoration: none; font-weight: 600; }
     iframe { width: 100%; height: 680px; border: 0; display: block; background: #fff; }
+    .guide-box {
+      margin-top: 16px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    }
+    .guide-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .guide-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+    .guide-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(52,211,153,0.12);
+      border: 1px solid rgba(52,211,153,0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .guide-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .guide-item h3 {
+      margin: 0 0 6px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .guide-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .chip {
       font-size: 0.82rem;
@@ -186,6 +244,27 @@
       <iframe id="chartFrame" src="credit_score_distribution.html" title="Mobile-Money Behavioral Credit Scoring interactive chart" loading="lazy"></iframe>
     </section>
 
+    <section class="guide-box" aria-live="polite" aria-label="Plain-English Chart Guide">
+      <div class="guide-head">
+        <span class="guide-title">What This Chart Shows &amp; What To Do</span>
+        <span class="guide-tag" id="guideTabLabel">Credit Score Distribution</span>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <h3>What It Measures</h3>
+          <p id="guideMeasures"></p>
+        </div>
+        <div class="guide-item">
+          <h3>Good vs. Bad Signal</h3>
+          <p id="guideSignal"></p>
+        </div>
+        <div class="guide-item">
+          <h3>Decision Rule</h3>
+          <p id="guideRule"></p>
+        </div>
+      </div>
+    </section>
+
     <div class="chips">
       <a class="chip" href="credit_score_distribution.html" target="_blank" rel="noopener">Credit Score Distribution ↗</a>
       <a class="chip" href="fairness_audit_urban_rural.html" target="_blank" rel="noopener">Fairness Audit Urban Rural ↗</a>
@@ -200,11 +279,50 @@
   </div>
 
   <script>
+    const chartGuides = {
+      'credit_score_distribution.html': {
+        measures: 'Shows where all 3,750 unseen holdout borrowers land on the 0–1000 Behavioral Credit Score (anchored at 680 for 10:1 good-to-bad odds), split between repaid loans (teal) and 30-day defaults (salmon-red).',
+        signal: 'A good scorecard piles teal bars to the right of the dashed 560 approval line while trapping most red default bars on the left. Here, approving scores of 560+ keeps 87.0% of borrowers while cutting approved defaults from 12.56% down to 8.65% (-31.2%).',
+        rule: 'Keep the cutoff at 560 for balanced growth and risk. Slide the cutoff right (e.g., 600) during economic downturns to protect capital; nudge it slightly left only when loss reserves comfortably absorb extra defaults.'
+      },
+      'fairness_audit_urban_rural.html': {
+        measures: 'Compares three lending fairness rates between Urban (n=2,168) and Rural (n=1,582) borrowers at cutoff 560: overall approval rate (blue), share of good borrowers approved (teal), and default rate among approved loans (orange).',
+        signal: 'Matching bar heights across both groups signal fair access. Urban (87.8%) vs. Rural (85.9%) yields a Disparate Impact Ratio of 0.979 (passing the Four-Fifths ≥ 0.80 rule) and just a 0.6 pp Equal Opportunity gap among good borrowers.',
+        rule: 'Approve deployment only while DI Ratio stays ≥ 0.80 and teal/blue bars track closely. If live drift pushes DI below 0.85, pause automated underwriting and audit features for hidden geographic penalties.'
+      },
+      'roc_pr_curves.html': {
+        measures: 'Evaluates how sharply the LightGBM model ranks risky vs. safe borrowers on 3,750 unseen holdout loans using the ROC curve (left) and Precision-Recall curve (right).',
+        signal: 'Good signal means the blue ROC curve bows far above the dashed diagonal coin-flip line (AUC 0.7708, Gini 0.542) and the teal Precision-Recall curve rides far above the 12.6% base default line (AP 0.3860, over 3× baseline).',
+        rule: 'Deploy when holdout ROC-AUC clears 0.70+ and PR-AUC stays multiples above the portfolio default rate. If live monitoring drops AUC toward 0.65, recalibrate or retrain immediately.'
+      },
+      'shap_global_importance.html': {
+        measures: 'Ranks the 8 input features by their average impact on pushing an applicant\'s default risk up or down (Mean |SHAP Value|), powering decline codes RC-01 through RC-08.',
+        signal: 'Healthy signal shows behavioral cash-flow habits at the top—Income Shock Recovery Days (0.528), Savings Jar Consistency (0.510), and Evening Betting Ratio (0.389)—beating raw loan size (0.078) and monthly inflow (0.077).',
+        rule: 'Tie borrower coaching and grace-period offers to the top habits (e.g., reward savings streaks) and always surface the applicant\'s personal top SHAP codes on any adverse-action notice.'
+      }
+    };
+
     const tabs = document.querySelectorAll('.tab');
     const frame = document.getElementById('chartFrame');
     const titleEl = document.getElementById('viewerTitle');
     const linkEl = document.getElementById('viewerLink');
     const fullBtn = document.getElementById('openFullBtn');
+    const guideTabLabel = document.getElementById('guideTabLabel');
+    const guideMeasures = document.getElementById('guideMeasures');
+    const guideSignal = document.getElementById('guideSignal');
+    const guideRule = document.getElementById('guideRule');
+
+    function updateGuide(src, label) {
+      const g = chartGuides[src];
+      if (!g) return;
+      guideTabLabel.textContent = label;
+      guideMeasures.textContent = g.measures;
+      guideSignal.textContent = g.signal;
+      guideRule.textContent = g.rule;
+    }
+
+    updateGuide('credit_score_distribution.html', 'Credit Score Distribution');
+
     tabs.forEach(btn => {
       btn.addEventListener('click', () => {
         tabs.forEach(b => b.classList.remove('active'));
@@ -215,6 +333,7 @@
         titleEl.innerHTML = 'Active View: <strong>' + label + '</strong>';
         linkEl.href = src;
         fullBtn.href = src;
+        updateGuide(src, label);
       });
     });
   </script>
