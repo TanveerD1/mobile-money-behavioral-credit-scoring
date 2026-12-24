@@ -1,0 +1,52 @@
+{
+  "model_used": "LightGBM",
+  "total_borrowers": 15000,
+  "holdout_borrowers": 3750,
+  "discrimination": {
+    "roc_auc": 0.7708,
+    "pr_auc": 0.386,
+    "gini": 0.5415
+  },
+  "portfolio_impact": {
+    "approval_cutoff_score": 560,
+    "overall_approval_rate_pct": 86.99,
+    "baseline_default_rate_pct": 12.56,
+    "approved_default_rate_pct": 8.65,
+    "relative_default_reduction_pct": 31.17
+  },
+  "top_shap_features": {
+    "income_shock_recovery_days": 0.528,
+    "savings_jar_consistency": 0.5103,
+    "evening_betting_ratio": 0.3885,
+    "utility_bill_punctuality": 0.3302,
+    "peer_transfer_reciprocity_index": 0.3179,
+    "airtime_topup_cv": 0.1777,
+    "loan_amount_usd": 0.0779,
+    "avg_monthly_inflow_usd": 0.0768
+  },
+  "fairness_audit": {
+    "cutoff_score": 560,
+    "by_region": {
+      "urban": {
+        "n_borrowers": 2168,
+        "approval_rate": 0.8778,
+        "equal_opportunity_tpr_good": 0.9112,
+        "base_default_rate": 0.1222,
+        "approved_bad_rate": 0.0888,
+        "mean_score": 682.1
+      },
+      "rural": {
+        "n_borrowers": 1582,
+        "approval_rate": 0.859,
+        "equal_opportunity_tpr_good": 0.9055,
+        "base_default_rate": 0.1302,
+        "approved_bad_rate": 0.0831,
+        "mean_score": 676.0
+      }
+    },
+    "disparate_impact_ratio": 0.9786,
+    "passes_four_fifths_rule": true,
+    "demographic_parity_gap_pp": 1.88,
+    "equal_opportunity_gap_pp": 0.57
+  }
+}
