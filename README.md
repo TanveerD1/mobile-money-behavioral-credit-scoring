@@ -13,7 +13,7 @@ Across East Africa and emerging markets, millions of creditworthy thin-file borr
 Fintech lenders (M-KOPA, Tala, Branch, Pula, 4G Capital) need **bureau-free behavioral scoring** that simultaneously delivers:
 1. Strong out-of-sample default discrimination (`ROC-AUC`, `Gini`).
 2. Transparent applicant-level **adverse-action reason codes** for regulatory compliance.
-3. Quantitative **urban vs. rural fairness guarantees** before production rollout.
+3. Quantitative **urban vs. rural fairness audits** before production rollout.
 
 ---
 
@@ -68,6 +68,20 @@ flowchart LR
     C --> G["roc_pr_curves.html &\ncredit_score_distribution.html"]
     E --> H["fairness_audit_urban_rural.html &\nsummary_metrics.json"]
 ```
+
+---
+
+## Data Provenance, Assumptions & Limitations
+
+- **Data Provenance:** All reported metrics, scorecards, SHAP reason codes, and fairness plots are generated from a deterministic synthetic dataset (`data/generate_synthetic_data.py`, `seed=42`; 15,000 simulated thin-file borrowers) engineered to mirror mobile-money cash-flow signals and credit distress—**not** live M-Pesa statements, telecom records, or credit-bureau histories.
+- **Key Statistical Assumptions:**
+  - **Behavioral Proxy Validity:** Features such as evening betting ratio, airtime regularity, and savings-jar consistency are simulated proxies; actual predictive power and correlation with repayment capacity vary by market, mobile wallet ecosystem, and borrower segment.
+  - **Reject-Inference Bias:** Live lending logs observe repayment outcomes only for *approved* applicants. Training solely on funded loans introduces selection bias unless paired with controlled random-approval exploration ("champion/challenger" accept-all cohorts) or documented reject-inference adjustments.
+  - **Macroeconomic Label Drift:** Default definitions (e.g., 30-day DPD) and risk-score calibration shift across inflation spikes, agricultural harvest cycles, FX shocks, and product-limit changes.
+  - **Context-Dependent Fairness Definitions:** Disparate Impact Ratio, Demographic Parity Gap, and Equal Opportunity TPR Gap depend directly on how protected/sensitive attributes (such as urban vs. rural classification) are defined and cannot simultaneously be equalized under differing base rates; acceptable thresholds require regulatory alignment (e.g., Central Bank of Kenya guidelines and Kenya Data Protection Act 2019).
+- **Before Production Deployment:**
+  - Re-train, recalibrate (isotonic/Platt scaling), and backtest out-of-time on consented live loan-performance data, monitoring Population Stability Index (PSI), calibration drift, and vintage default rates continuously.
+  - Secure legal, compliance, credit-risk, and data-protection sign-off on consent language, feature governance (excluding prohibited proxies), adverse-action reason-code accuracy, and fair-lending tolerances prior to automated credit decisions.
 
 ---
 
