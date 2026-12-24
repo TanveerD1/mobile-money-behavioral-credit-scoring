@@ -4,7 +4,7 @@
 
 **Portfolio Hub:** [tanveerd1.github.io](https://tanveerd1.github.io/) · **Flagship SaaS:** [BehaviorOS](https://github.com/TanveerD1/behavior-os-engine) · **Source:** [github.com/TanveerD1/mobile-money-behavioral-credit-scoring](https://github.com/TanveerD1/mobile-money-behavioral-credit-scoring)
 
-**Score borrowers with no traditional credit history using everyday mobile-wallet habits—cutting 30-day defaults by 31.17% while proving urban-vs-rural fairness and explaining every decline.**
+**Score borrowers with no traditional credit history using everyday mobile-wallet habits, cutting 30-day defaults by 31.17% while proving urban-vs-rural fairness and explaining every decline.**
 
 ### Quick-Jump Table of Contents
 - [2. TL;DR Executive Summary (30-Second Read)](#2-tldr-executive-summary-30-second-read)
@@ -20,46 +20,46 @@
 
 ## 2. TL;DR Executive Summary (30-Second Read)
 
-- **What it is:** An explainable credit-scoring engine that turns 90 days of mobile-money cash-flow habits into a simple **0–1000 Credit Score**, plain-language decline reasons, and an automatic urban-vs-rural fairness check.
+- **What it is:** An explainable credit-scoring engine that turns 90 days of mobile-money cash-flow habits into a simple **0-1000 Credit Score**, plain-language decline reasons, and an automatic urban-vs-rural fairness check.
 - **Who it is for:** Digital lenders, fintech founders, microfinance institutions, credit-risk heads, and compliance officers serving "thin-file" borrowers without bank credit bureaus.
 - **What goes in:** A table of 15,000 borrowers (`mobile_money_borrowers.csv`) describing 8 cash-flow habits, loan size, urban/rural tag, and whether each past loan defaulted within 30 days.
 - **What comes out:** A calibrated scorecard, 4 visual audit charts, regulatory adverse-action reason codes for declined applicants (`outputs/sample_adverse_action_codes.csv`), and executive metrics (`outputs/summary_metrics.json`).
-- **Bottom-line business impact:** Cuts the approved 30-day default rate from **12.56% down to 8.65%** (a **31.17% relative drop**) while still approving **86.99%** of borrowers—and passes the fair-lending Four-Fifths Rule with a **0.9786** Disparate Impact Ratio.
+- **Bottom-line business impact:** Cuts the approved 30-day default rate from **12.56% down to 8.65%** (a **31.17% relative drop**) while still approving **86.99%** of borrowers, and passes the fair-lending Four-Fifths Rule with a **0.9786** Disparate Impact Ratio.
 
 ---
 
 ## 3. The Real-World Business Problem (In Plain English)
 
-Across emerging markets, millions of hardworking entrepreneurs and households have **no formal bank credit score**—even though they pay bills, save money, and run daily transactions on mobile wallets.
+Across emerging markets, millions of hardworking entrepreneurs and households have **no formal bank credit score**, even though they pay bills, save money, and run daily transactions on mobile wallets.
 
 Traditional lenders get stuck in a costly trap:
 - **Reject everyone without a bureau file** → lose huge amounts of safe lending revenue.
 - **Approve blindly or lean on location** → suffer painful default losses and risk unfair discrimination against rural communities.
 - **Use a "black-box" AI** → get blocked by regulators because the lender cannot explain *why* an applicant was turned down.
 
-**This project solves all three at once.** It predicts repayment risk from real financial habits, converts that risk into an easy 0–1000 score, hands every declined borrower clear reason codes, and audits rural vs. urban approval fairness automatically.
+**This project solves all three at once.** It predicts repayment risk from real financial habits, converts that risk into an easy 0-1000 score, hands every declined borrower clear reason codes, and audits rural vs. urban approval fairness automatically.
 
 ---
 
 ## 4. The Psychology Behind Human Behavior Here
 
-Repayment is not just about how much money a person earns—it is about **financial resilience, self-control, and social accountability**:
+Repayment depends on **financial resilience, self-control, and social accountability** as much as income level:
 
 1. **Shock Resilience Over Raw Income:** Two borrowers can earn the same monthly amount, yet the one who bounces back quickly after an unexpected expense (`income_shock_recovery_days`) is far less likely to miss a payment.
 2. **Present Bias & Impulsive Spending:** Consistent micro-saving (`savings_jar_consistency`) signals future-oriented planning, whereas spikes in late-evening betting (`evening_betting_ratio`) reveal short-term impulse pressure that crowds out loan repayment.
-3. **Social Trust & Reciprocity:** Healthy two-way peer transfers (`peer_transfer_reciprocity_index`) act like an informal safety net—borrowers embedded in reciprocal networks have backup support when cash gets tight, alongside reliable bill-paying habits (`utility_bill_punctuality`).
+3. **Social Trust & Reciprocity:** Healthy two-way peer transfers (`peer_transfer_reciprocity_index`) act like an informal safety net, borrowers embedded in reciprocal networks have backup support when cash gets tight, alongside reliable bill-paying habits (`utility_bill_punctuality`).
 
 ---
 
 ## 5. Data Science Translated (Zero-Jargon Dictionary)
 
-> **Everyday Analogy:** Think of a seasoned loan officer who ignores your zip code and reads 90 days of your pocketbook habits like a diary—checking how steadily you save, whether you pay light bills on time, and how fast you recover after a rough week. Then the officer assigns a clean grade from 0 to 1000, writes down the top 3 reasons if someone has to be turned down, and asks an independent auditor to verify rural and urban applicants got treated fairly.
+> **Everyday Analogy:** Think of a seasoned loan officer who ignores your zip code and reads 90 days of your pocketbook habits like a diary, checking how steadily you save, whether you pay light bills on time, and how fast you recover after a rough week. Then the officer assigns a clean grade from 0 to 1000, writes down the top 3 reasons if someone has to be turned down, and asks an independent auditor to verify rural and urban applicants got treated fairly.
 
 | Technical Term | Plain-English Meaning | Why It Matters Financially |
 | :--- | :--- | :--- |
 | **LightGBM** | A fast team of decision-making mini-trees that learns complex risk patterns from past borrowers. | Spots subtle combinations of cash-flow habits far better than simple yes/no checklists. |
 | **Isotonic Calibration** | Adjusts raw model guesses so a predicted *"20% chance of default"* actually defaults ~20% of the time in real life. | Lets finance teams price interest rates and loan-loss reserves accurately without over- or under-reserving cash. |
-| **0–1000 Scorecard (`PDO = 75`, anchor `680` at `10:1`)** | Translates probability of default into a familiar bank-style score where **+75 points doubles the odds of repaying on time**. | Gives executives, loan officers, and borrowers a single intuitive number (e.g., approve ≥ `560`). |
+| **0-1000 Scorecard (`PDO = 75`, anchor `680` at `10:1`)** | Translates probability of default into a familiar bank-style score where **+75 points doubles the odds of repaying on time**. | Gives executives, loan officers, and borrowers a single intuitive number (e.g., approve ≥ `560`). |
 | **ROC-AUC (`0.7708`)** | Grades how well the model ranks risky vs. safe borrowers on a `0.50` (coin flip) to `1.00` (perfect) scale. | Higher ranking power means approving more good borrowers while blocking more bad loans. |
 | **Gini Coefficient (`0.5415`)** | Standard banking shorthand equal to `2 × AUC − 1` (0 = useless, 1 = perfect). | Makes model performance instantly comparable to legacy bank scorecards. |
 | **PR-AUC (`0.3860`)** | Measures how cleanly the model catches *rare* defaults without drowning reviewers in false alarms (baseline = `0.1256`). | Critical when most loans repay; shows our model flags defaults over **3× better** than guessing at random. |
@@ -84,18 +84,18 @@ flowchart LR
 ```
 
 1. **Load Borrower History (`data/mobile_money_borrowers.csv`):** Reads 15,000 rows with 11 exact columns: `borrower_id`, `region_type` (`urban`/`rural`), `income_shock_recovery_days`, `evening_betting_ratio`, `savings_jar_consistency`, `peer_transfer_reciprocity_index`, `utility_bill_punctuality`, `airtime_topup_cv`, `avg_monthly_inflow_usd`, `loan_amount_usd`, and outcome `loan_default_30d`.
-2. **Hold Out Unseen Test Borrowers:** Evaluates everything strictly on **3,750 unseen holdout borrowers** (`3,279` repaid on time, `471` defaulted within 30 days) so metrics are honest—never graded on memorized data.
+2. **Hold Out Unseen Test Borrowers:** Evaluates everything strictly on **3,750 unseen holdout borrowers** (`3,279` repaid on time, `471` defaulted within 30 days) so metrics are honest, never graded on memorized data.
 3. **Train LightGBM + Calibrate Probabilities:** Fits the default-risk model and applies 3-fold isotonic calibration so risk probabilities match real repayment frequencies.
-4. **Build the 0–1000 Scorecard:** Converts risk odds into a 0–1000 score anchored at `680` for 10:1 good-to-bad odds (`PDO = 75`), setting an approval cutoff at **`560`**.
+4. **Build the 0-1000 Scorecard:** Converts risk odds into a 0-1000 score anchored at `680` for 10:1 good-to-bad odds (`PDO = 75`), setting an approval cutoff at **`560`**.
 5. **Explain Every Decline with SHAP:** Computes global habit rankings plus applicant-level adverse-action codes (e.g., `RC-01: Slow cash-flow recovery after income shocks`, `RC-04: Low reciprocal peer-transfer network stability`, `RC-05: Inconsistent utility / bill repayment punctuality`).
 6. **Audit Urban vs. Rural Fairness:** Compares approval rate, good-borrower approval rate (Equal Opportunity TPR), and approved default rate across urban (`n = 2,168`) and rural (`n = 1,582`) holdout borrowers.
 7. **Export Ready-to-Use Deliverables (`outputs/`):**
-   - `roc_pr_curves.png` & `.html` — Ranking power diagnostics.
-   - `credit_score_distribution.png` & `.html` — Score histogram and `560` approval gate.
-   - `shap_global_importance.png` & `.html` — Top behavioral drivers.
-   - `fairness_audit_urban_rural.png` & `.html` — Regional equity check.
-   - `sample_adverse_action_codes.csv` — 15 declined applicants with plain-language SHAP reason codes (16 lines including header).
-   - `summary_metrics.json` & `summary_report.md` — Exact headline metrics.
+   - `roc_pr_curves.png` & `.html`, Ranking power diagnostics.
+   - `credit_score_distribution.png` & `.html`, Score histogram and `560` approval gate.
+   - `shap_global_importance.png` & `.html`, Top behavioral drivers.
+   - `fairness_audit_urban_rural.png` & `.html`, Regional equity check.
+   - `sample_adverse_action_codes.csv`, 15 declined applicants with plain-language SHAP reason codes (16 lines including header).
+   - `summary_metrics.json` & `summary_report.md`, Exact headline metrics.
 
 ---
 
@@ -116,9 +116,9 @@ flowchart LR
 - **Business Decision Rule:**
   - Deploy a behavioral scorecard when ROC-AUC comfortably clears **0.70+** and PR-AUC stays multiples above the base default rate (here: **3.1×** baseline). If live production AUC ever drifts down near `0.65`, schedule an immediate recalibration or retrain.
 
-### Chart 2: Calibrated 0–1000 Behavioral Credit Score Distribution
+### Chart 2: Calibrated 0-1000 Behavioral Credit Score Distribution
 
-![Calibrated 0–1000 Behavioral Credit Score Distribution](outputs/credit_score_distribution.png)
+![Calibrated 0-1000 Behavioral Credit Score Distribution](outputs/credit_score_distribution.png)
 
 - **X-Axis & Y-Axis (In Plain Words):**
   - **Horizontal (X-axis):** Behavioral Credit Score from `0` (highest risk) to `1000` (lowest risk).
@@ -138,9 +138,9 @@ flowchart LR
   - **Vertical (Y-axis):** The 8 input features ranked from strongest driver at the top to smallest driver at the bottom.
 - **What to Look For:**
   - The **top 3 drivers** (highlighted in **blue** and **teal**) are purely behavioral: **Income Shock Recovery Days (`0.528`)**, **Savings Jar Consistency (`0.510`)**, and **Evening Betting Ratio (`0.389`)**.
-  - Next come **Utility Bill Punctuality (`0.330`)**, **Peer Transfer Reciprocity Index (`0.318`)**, and **Airtime Topup CV (`0.178`)** in **slate gray**. Raw loan size (`0.078`) and monthly inflow (`0.077`) matter far less—proving *habits beat wallet size*.
+  - Next come **Utility Bill Punctuality (`0.330`)**, **Peer Transfer Reciprocity Index (`0.318`)**, and **Airtime Topup CV (`0.178`)** in **slate gray**. Raw loan size (`0.078`) and monthly inflow (`0.077`) matter far less, proving *habits beat wallet size*.
 - **Business Decision Rule:**
-  - Design product nudges and grace-period offers around the top bars—for instance, reward borrowers who build automatic savings-jar streaks or bounce back fast from shocks, and ensure customer-facing decline notices cite the exact top SHAP codes (`RC-01`–`RC-08`).
+  - Design product nudges and grace-period offers around the top bars, for instance, reward borrowers who build automatic savings-jar streaks or bounce back fast from shocks, and ensure customer-facing decline notices cite the exact top SHAP codes (`RC-01`-`RC-08`).
 
 ### Chart 4: Urban vs. Rural Fairness Audit
 
@@ -150,8 +150,8 @@ flowchart LR
   - **Horizontal (X-axis):** Two borrower cohorts evaluated at cutoff `560`: **Urban (`n = 2,168`)** and **Rural (`n = 1,582`)**.
   - **Vertical (Y-axis):** Rate in percent (`0%` to `100%`).
 - **What to Look For:**
-  - **Blue bars (Approval Rate):** Nearly identical—`87.8%` Urban vs. `85.9%` Rural (`DP Gap = 1.9 pp`, **DI Ratio = `0.979`**, far above the `0.80` pass floor).
-  - **Teal bars (Equal Opp. TPR — % of good borrowers approved):** Virtually tied at `91.1%` Urban vs. `90.5%` Rural (`EO Gap = 0.6 pp`).
+  - **Blue bars (Approval Rate):** Nearly identical, `87.8%` Urban vs. `85.9%` Rural (`DP Gap = 1.9 pp`, **DI Ratio = `0.979`**, far above the `0.80` pass floor).
+  - **Teal bars (Equal Opp. TPR, % of good borrowers approved):** Virtually tied at `91.1%` Urban vs. `90.5%` Rural (`EO Gap = 0.6 pp`).
   - **Burnt-orange bars (Default Rate Among Approved):** Low and balanced at `8.9%` Urban vs. `8.3%` Rural.
 - **Business Decision Rule:**
   - Approve rollout only when the **DI Ratio stays ≥ `0.80`** and the **blue/teal bars match closely** across cohorts. If future data drifts below `0.85`, pause automated decisions and audit whether any proxy feature (like airtime volatility or network access) is unfairly penalizing rural borrowers.
@@ -171,13 +171,13 @@ All numbers below come directly from `outputs/summary_metrics.json` (3,750 unsee
 | **Discrimination (`ROC-AUC` / `Gini` / `PR-AUC`)** | `0.7708` / `0.5415` / `0.3860` | Ranks default risk over **3× better** than random guessing on Precision-Recall. |
 | **Disparate Impact Ratio (Rural ÷ Urban)** | `0.9786` (**PASS**) | Clears the **≥ 0.80** Four-Fifths fair-lending bar with massive headroom (`DP Gap = 1.88 pp`). |
 | **Equal Opportunity Gap (Good Borrowers)** | `0.57 pp` | Reliable urban (`91.12%`) and rural (`90.55%`) applicants get nearly identical access to credit. |
-| **Decline Transparency** | `15` sample codes (`RC-01`–`RC-08`) | Every declined applicant receives ranked, human-readable reasons for compliance and coaching. |
+| **Decline Transparency** | `15` sample codes (`RC-01`-`RC-08`) | Every declined applicant receives ranked, human-readable reasons for compliance and coaching. |
 
 ---
 
 ## 9. Data Provenance, Honest Limitations & 3-Command Quickstart
 
-- **Data Provenance:** All reported metrics, scorecards, SHAP reason codes, and fairness audits come from a **deterministic synthetic dataset** (`data/generate_synthetic_data.py`, `seed=42`; 15,000 simulated thin-file borrowers) engineered to mirror mobile-money cash-flow behaviors—**not** live M-Pesa statements, telecom records, or credit-bureau files.
+- **Data Provenance:** All reported metrics, scorecards, SHAP reason codes, and fairness audits come from a **deterministic synthetic dataset** (`data/generate_synthetic_data.py`, `seed=42`; 15,000 simulated thin-file borrowers) engineered to mirror mobile-money cash-flow behaviors, **not** live M-Pesa statements, telecom records, or credit-bureau files.
 - **Honest Statistical Assumptions & Limitations:**
   - **Proxy Validity:** Features like `evening_betting_ratio` and `savings_jar_consistency` are simulated signals; their true predictive weight varies by country, wallet platform, and customer segment.
   - **Reject-Inference Bias:** Real lending portfolios only observe repayment on *approved* loans. Training solely on funded loans creates blind spots unless paired with a small controlled random-approval cohort to check how declined profiles actually behave.
