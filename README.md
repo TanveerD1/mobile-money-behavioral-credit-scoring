@@ -1,6 +1,8 @@
 # Mobile-Money Behavioral Credit Scoring
 
-> **Live Interactive Dashboard:** [https://tanveerd1.github.io/mobile-money-behavioral-credit-scoring/](https://tanveerd1.github.io/mobile-money-behavioral-credit-scoring/) · **Repository:** [github.com/TanveerD1/mobile-money-behavioral-credit-scoring](https://github.com/TanveerD1/mobile-money-behavioral-credit-scoring)
+[![Launch Live Interactive Dashboard](https://img.shields.io/badge/Live_Dashboard-Launch_Interactive-0284C7?style=for-the-badge)](https://tanveerd1.github.io/mobile-money-behavioral-credit-scoring/)
+
+**Portfolio Hub:** [tanveerd1.github.io](https://tanveerd1.github.io/) · **Flagship SaaS:** [BehaviorOS](https://github.com/TanveerD1/behavior-os-engine) · **Source:** [github.com/TanveerD1/mobile-money-behavioral-credit-scoring](https://github.com/TanveerD1/mobile-money-behavioral-credit-scoring)
 
 **Explainable Thin-File Underwriting, 0–1000 Calibrated Scorecard, SHAP Reason Codes, and Urban/Rural Fairness Auditing for Digital Lenders**
 
